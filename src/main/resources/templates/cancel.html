@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Huỷ đơn</title>
+</head>
+<body>
+
+<h2>Huỷ đơn hàng</h2>
+
+<p th:if="${message}" th:text="${message}"></p>
+
+<form action="/cancel" method="post">
+  <label for="orderId">Order ID:</label>
+  <input id="orderId" type="number" name="orderId" th:value="${orderId}" required/>
+  <button type="submit">Huỷ đơn</button>
+</form>
+
+</body>
+</html>

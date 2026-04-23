@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sản phẩm</title>
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Tồn kho</th>
+        <th>Hành động</th>
+    </tr>
+    <p th:text="${message}" style="color:red;"></p>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.stock}"></td>
+        <td>
+            <a th:href="@{/checkout(productId=${p.id})}">Mua ngay</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
